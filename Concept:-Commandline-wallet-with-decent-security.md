@@ -1,7 +1,7 @@
 ## Goal
 Currently the main purpose of the substrate-api-client is to use it as a library from within another software component. Specifically it assumes, that the storage of the keys (used for the transactions) is taken care of in the software using the api-client. For certain usecases this is insufficient, especially when the command-line-interface (CLI) is used to make transactions. We want to extend the current implementation by adding the possibility to use keys, that are stored with encryption, and in a second step also two-factor-authentication.
 
-##Current situation
+## Current situation
 The api client offers a keystore that stores the keypair into an object and to write that object to a file. The users have to handle the file themselves. The integritee worker for example ([https://github.com/integritee-network/worker](https://github.com/integritee-network/worker)) makes use of it. However, other users should have the possibility to store their keypair in a more convenient way.  
 
 Currently the user has to set the private key which is stored in the application state and loaded from there for signing the extrinsic:
